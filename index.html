@@ -4,203 +4,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diya Quest - The Lost Light</title>
+<title>Diya Quest | The Lost Light</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+  --gold: #ffc66b;
+  --purple: #21152e;
+  --panel: #34233e;
+  --cream: #fff0d4;
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #402044, #160e25 75%);
-    color: #fff3d5;
-    font-family: Georgia, serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 12px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #663052 0%, transparent 55%),
+    linear-gradient(145deg, #160f25, #28152f 55%, #130e20);
+  color: var(--cream);
+  font-family: Georgia, serif;
+  padding: 25px 12px 40px;
 }
 
-.game {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
-}
+.game { max-width: 760px; margin: auto; text-align: center; }
 
 .tag {
-    color: #ffc66b;
-    letter-spacing: 4px;
-    font: bold 11px Arial, sans-serif;
-    margin-bottom: 12px;
+  color: var(--gold);
+  font: bold 11px Arial;
+  letter-spacing: 5px;
+  margin-bottom: 12px;
 }
 
 h1 {
-    color: #ffcf75;
-    font-size: clamp(32px, 7vw, 48px);
-    text-shadow: 0 0 20px #ff9d35;
+  font-size: clamp(36px, 8vw, 58px);
+  color: var(--gold);
+  text-shadow: 0 0 24px #ff9c3c88;
 }
 
-.subtitle {
-    color: #d7bda4;
-    margin: 10px 0 25px;
-    font-size: 15px;
-}
+.subtitle { color: #e7c7ac; margin: 8px 0 22px; }
 
 .panel {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 195, 100, 0.25);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 15px 50px #0005;
+  background: #ffffff0d;
+  border: 1px solid #e9ad6544;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 20px 60px #0005;
 }
 
 .stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-    font: 13px Arial, sans-serif;
-    color: #f5d9ad;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .stat {
-    background: #ffffff12;
-    padding: 10px;
-    border-radius: 10px;
-    flex: 1;
+  padding: 12px 5px;
+  border-radius: 12px;
+  background: #ffffff10;
+  font: 12px Arial;
+  color: #e7cfb6;
 }
 
 .stat strong {
-    display: block;
-    color: #ffc66b;
-    font-size: 19px;
-    margin-top: 5px;
+  display: block;
+  color: var(--gold);
+  font-size: 21px;
+  margin-top: 6px;
+}
+
+.level-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font: 13px Arial;
+}
+
+.level-name { color: var(--gold); font-weight: bold; }
+
+.level-progress {
+  height: 6px;
+  background: #ffffff17;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 17px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e88a3c, #ffe39b);
+  transition: width .3s;
 }
 
 .instruction {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #e8d5c0;
-    margin-bottom: 18px;
+  color: #e8d7c5;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
 }
 
 .board {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-    width: 100%;
-    max-width: 420px;
-    margin: auto;
-    padding: 10px;
-    background: #1c1425;
-    border: 1px solid #805039;
-    border-radius: 14px;
+  width: min(100%, 440px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  padding: 9px;
+  background: #17101e;
+  border: 1px solid #a46b46;
+  border-radius: 15px;
 }
 
 .cell {
-    aspect-ratio: 1;
-    min-width: 0;
-    border-radius: 7px;
-    background: #34233a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    font-size: clamp(19px, 5vw, 28px);
-    border: 1px solid #ffffff08;
+  aspect-ratio: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 7px;
+  background: #38283e;
+  border: 1px solid #ffffff09;
+  font-size: clamp(17px, 5vw, 29px);
+  overflow: hidden;
 }
 
 .cell.beam {
-    background: #76502a;
-    box-shadow: inset 0 0 13px #ffb34777;
+  background: #79512c;
+  box-shadow: inset 0 0 18px #ffbc4c88;
+  animation: beamGlow 1.4s ease-in-out infinite;
+  animation-delay: var(--beam-delay, 0s);
 }
 
+@keyframes beamGlow {
+  0%, 100% {
+    box-shadow: inset 0 0 5px #ffbc4c44;
+    filter: brightness(1);
+  }
+
+  40% {
+    box-shadow:
+      inset 0 0 25px #ffdc77,
+      0 0 15px #ffbd4c;
+    filter: brightness(1.7);
+  }
+}
 .cell.source {
-    background: #713a22;
-    box-shadow: 0 0 14px #ff9e3d88;
+  background: #6d3924;
+  box-shadow: 0 0 18px #ff9b3d88;
 }
 
 .cell.target {
-    background: #45302c;
-    border: 1px solid #e4a64e;
+  border: 1px solid #d69d55;
+  background: #49302b;
 }
 
 .cell.target.lit {
-    background: #ffbf49;
-    box-shadow: 0 0 25px #ffb52d;
-    animation: glow 1s infinite alternate;
+  background: #ffc34f;
+  box-shadow:
+    0 0 20px #ffd55e,
+    0 0 45px #ff9d35;
+  animation: diyaIgnite 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes diyaIgnite {
+  from {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  to {
+    filter: brightness(1.6);
+    transform: scale(1.06);
+    box-shadow:
+      0 0 30px #ffe38a,
+      0 0 65px #ff9d35;
+  }
 }
 
 @keyframes glow {
-    from { box-shadow: 0 0 12px #ffb52d; }
-    to { box-shadow: 0 0 30px #fff19b; }
+  from { filter: brightness(1); }
+  to { filter: brightness(1.5); }
 }
 
-.mirror {
-    cursor: pointer;
-    color: #8ce6ff;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    font-size: clamp(28px, 7vw, 42px);
-    background: #244252;
-    border: 2px solid #66b7ce;
-    box-shadow: 0 0 12px #3bb8e577;
-    transition: transform 0.2s;
+.cell.mirror {
+  background: #244354;
+  border: 2px solid #78d7ed;
+  color: #a5edff;
+  cursor: pointer;
+  font: bold clamp(27px, 7vw, 42px) Arial;
+  text-shadow: 0 0 12px #65d8ff;
+  user-select: none;
+  transition: background .2s, transform .15s;
 }
 
-.mirror:hover {
-    transform: scale(1.07);
+.cell.mirror:hover {
+  background: #326078;
 }
 
-.mirror:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 2px;
+.cell.mirror:active { transform: scale(.92); }
+
+.cell.mirror:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
-.mirror small {
-    position: absolute;
-    bottom: 2px;
-    right: 4px;
-    font: 9px Arial, sans-serif;
-    color: #c4efff;
+.cell.mirror small {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font: 8px Arial;
+}
+
+.cell.wall {
+  background: #17131d;
+  border: 1px solid #574553;
+  font-size: 20px;
+}
+
+.cell.beam::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff5b3;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 5px #ffb43c;
+  opacity: .8;
 }
 
 .status {
-    min-height: 45px;
-    margin: 18px 0 10px;
-    color: #ffcd76;
-    font-size: 16px;
-    line-height: 1.5;
+  min-height: 42px;
+  margin: 17px 0 12px;
+  color: var(--gold);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-button.control {
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #ffcf75, #e78338);
-    color: #32192a;
-    padding: 12px 27px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-    margin: 5px;
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-button.control:hover {
-    filter: brightness(1.12);
+.btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #ffdb8a, #e88b3d);
+  color: #351b2a;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform .15s, filter .15s;
 }
+
+.btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+.btn.secondary {
+  background: #ffffff17;
+  color: var(--cream);
+  border: 1px solid #ffffff25;
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  color: #cdb9c6;
+  font: 11px Arial;
+  margin-top: 18px;
+}
+
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
 
 .footer {
-    color: #bca4ae;
-    font: 11px Arial, sans-serif;
-    margin-top: 20px;
+  margin-top: 18px;
+  color: #b99eaf;
+  font: 11px Arial;
+  letter-spacing: 1px;
 }
 
-@media(max-width: 400px) {
-    .panel { padding: 12px 8px; }
-    .board { gap: 3px; padding: 6px; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #100a20d9;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay.show { display: flex; }
+
+.dialog {
+  width: min(100%, 380px);
+  padding: 30px 22px;
+  text-align: center;
+  background: linear-gradient(145deg, #49304a, #25172f);
+  border: 1px solid #e9b76c88;
+  border-radius: 22px;
+  box-shadow: 0 0 60px #0009;
+}
+
+.dialog h2 { color: var(--gold); font-size: 29px; margin-bottom: 12px; }
+.dialog p { color: #ead7c7; line-height: 1.6; margin-bottom: 15px; }
+.big-stars { font-size: 36px; margin: 14px; }
+.dialog .btn { margin: 5px; }
+
+@media(max-width:420px) {
+  .panel { padding: 13px 8px; }
+  .board { gap: 3px; padding: 6px; }
+  .stats { gap: 5px; }
+  .stat { font-size: 10px; }
+  .stat strong { font-size: 18px; }
 }
 </style>
 </head>
@@ -208,234 +332,434 @@ button.control:hover {
 <body>
 
 <main class="game">
+  <div class="tag">A FESTIVAL PUZZLE ADVENTURE</div>
+  <h1>Diya Quest</h1>
+  <p class="subtitle">🪔 The Lost Light ✨</p>
 
-    <div class="tag">A DIWALI PUZZLE ADVENTURE</div>
+  <section class="panel">
 
-    <h1>Diya Quest</h1>
+    <div class="stats">
+      <div class="stat">LEVEL<strong id="levelStat">01</strong></div>
+      <div class="stat">MOVES<strong id="movesStat">0</strong></div>
+      <div class="stat">LIGHTS<strong id="lightsStat">0 / 1</strong></div>
+    </div>
 
-    <p class="subtitle">The Lost Light ✨</p>
+    <div class="level-heading">
+      <span class="level-name" id="levelName">The First Flame</span>
+      <span id="levelCount">Level 1 of 5</span>
+    </div>
 
-    <section class="panel">
+    <div class="level-progress">
+      <div class="progress-fill" id="progressFill" style="width:20%"></div>
+    </div>
 
-        <div class="stats">
-            <div class="stat">
-                LEVEL
-                <strong>01</strong>
-            </div>
-
-            <div class="stat">
-                MOVES
-                <strong id="moves">0</strong>
-            </div>
-
-            <div class="stat">
-                LIGHTS
-                <strong id="lights">0 / 1</strong>
-            </div>
-        </div>
-
-        <p class="instruction">
-            A mysterious wind has extinguished the village lights.
-            Rotate the magical mirror to guide the flame
-            towards the diya and restore the festival!
-            <br><br>
-            <strong>Click the mirror to rotate it.</strong>
-        </p>
-
-        <div class="board" id="board"></div>
-
-        <div class="status" id="status" aria-live="polite">
-            The village is waiting for its first light...
-        </div>
-
-        <button class="control" id="resetBtn">
-            ↻ Reset Puzzle
-        </button>
-
-    </section>
-
-    <p class="footer">
-        DIYA QUEST · RESTORE THE LIGHT · CELEBRATE DIWALI
+    <p class="instruction" id="instruction">
+      Rotate the magical mirrors to guide the flame towards the diya.
     </p>
 
+    <div class="board" id="board" aria-label="Puzzle board"></div>
+
+    <div class="status" id="status" aria-live="polite">
+      The village is waiting for its first light...
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary" id="resetBtn">↻ Retry Level</button>
+      <button class="btn" id="nextBtn" hidden>Next Level →</button>
+    </div>
+
+    <div class="legend">
+      <span>🔥 Flame source</span>
+      <span>◢ Mirror</span>
+      <span>🪔 Diya</span>
+      <span>🧱 Wall</span>
+    </div>
+  </section>
+
+  <p class="footer">RESTORE THE LIGHT · CELEBRATE DIWALI</p>
 </main>
+
+<div class="overlay" id="winOverlay">
+  <div class="dialog">
+    <div style="font-size:40px">🪔✨</div>
+    <h2 id="winTitle">Light Restored!</h2>
+    <p id="winMessage">You brought light back to the village.</p>
+    <div class="big-stars" id="starDisplay">⭐⭐⭐</div>
+    <p id="starMessage">Excellent work!</p>
+    <button class="btn" id="dialogNextBtn">Next Level →</button>
+    <button class="btn secondary" id="closeBtn">Continue exploring</button>
+  </div>
+</div>
 
 <script>
 const SIZE = 7;
 
-const source = { x: 0, y: 3 };
-const target = { x: 3, y: 0 };
-const mirror = { x: 3, y: 3 };
+const levels = [
+  {
+    name: "The First Flame",
+    story: "A single mirror stands between darkness and the first diya. Find the correct angle!",
+    source: {x:0,y:3},
+    target: {x:3,y:0},
+    mirrors: [
+      {x:3,y:3,dir:"\\"}
+    ],
+    walls: []
+  },
+  
+{
+  name: "The Twin Reflection",
+  story: "Two mirrors must work together. Guide the flame through both reflections.",
+  source: {x:0,y:5},
+  target: {x:6,y:2},
+  mirrors: [
+    {x:2,y:5,dir:"\\"},
+    {x:2,y:2,dir:"\\"}
+  ],
+  walls: [
+    {x:4,y:5},
+    {x:5,y:5}
+  ]
+},
 
-let mirrorDirection = "\\";
+  {
+    name: "The Village Path",
+    story: "The village path is full of obstacles. Find a safe route for the sacred flame.",
+    source: {x:0,y:6},
+    target: {x:6,y:2},
+    mirrors: [
+      {x:1,y:6,dir:"\\"},
+      {x:1,y:2,dir:"\\"}
+    ],
+    walls: [
+      {x:3,y:4},
+      {x:4,y:4},
+      {x:5,y:4},
+      {x:3,y:1}
+    ]
+  },
+  {
+    name: "The Turning Light",
+    story: "The light must change direction twice to reach the diya on the opposite side.",
+    source: {x:0,y:4},
+    target: {x:0,y:1},
+    mirrors: [
+      {x:2,y:4,dir:"\\"},
+      {x:2,y:1,dir:"/"}
+    ],
+    walls: [
+      {x:4,y:5},
+      {x:5,y:5},
+      {x:4,y:1}
+    ]
+  },
+  {
+    name: "The Grand Celebration",
+    story: "The final village diya awaits. Master all three reflections to restore the festival!",
+    source: {x:0,y:5},
+    target: {x:5,y:6},
+    mirrors: [
+      {x:1,y:5,dir:"\\"},
+      {x:1,y:1,dir:"\\"},
+      {x:5,y:1,dir:"/"}
+    ],
+    walls: [
+      {x:3,y:3},
+      {x:4,y:3},
+      {x:3,y:4},
+      {x:4,y:4}
+    ]
+  }
+];
+
+let currentLevel = 0;
 let moves = 0;
 let completed = false;
+let mirrors = [];
+let unlocked = 1;
+let rayPath = [];
+let lit = false;
+
+try {
+  unlocked = Math.max(1, Math.min(
+    levels.length,
+    Number(localStorage.getItem("diyaQuestUnlocked")) || 1
+  ));
+} catch (e) {}
 
 const board = document.getElementById("board");
-const movesDisplay = document.getElementById("moves");
-const lightsDisplay = document.getElementById("lights");
-const statusDisplay = document.getElementById("status");
+const statusBox = document.getElementById("status");
+const overlay = document.getElementById("winOverlay");
+
+function positionKey(x,y) {
+  return `${x},${y}`;
+}
+
+function loadLevel(index) {
+  currentLevel = index;
+  const level = levels[index];
+
+  mirrors = level.mirrors.map(m => ({...m}));
+  moves = 0;
+  completed = false;
+  overlay.classList.remove("show");
+
+  document.getElementById("levelStat").textContent =
+    String(index + 1).padStart(2,"0");
+
+  document.getElementById("levelName").textContent = level.name;
+  document.getElementById("levelCount").textContent =
+    `Level ${index + 1} of ${levels.length}`;
+
+  document.getElementById("instruction").textContent = level.story;
+
+  document.getElementById("progressFill").style.width =
+    `${((index + 1) / levels.length) * 100}%`;
+
+  document.getElementById("nextBtn").hidden = true;
+  document.getElementById("status").textContent =
+    "The village is waiting for its light...";
+
+  render();
+}
+
+function getMirror(x,y) {
+  return mirrors.find(m => m.x === x && m.y === y);
+}
 
 function traceLight() {
-    let x = source.x;
-    let y = source.y;
+  const level = levels[currentLevel];
 
-    let dx = 1;
-    let dy = 0;
+  let x = level.source.x;
+  let y = level.source.y;
 
-    const path = [];
-    let lit = false;
+  let dx = 1;
+  let dy = 0;
 
-    // Prevent an infinite ray loop.
-    for (let step = 0; step < SIZE * SIZE; step++) {
+  const path = [];
+  const visited = new Set();
+  let success = false;
+  let blocked = false;
 
-        x += dx;
-        y += dy;
+  for (let step = 0; step < 80; step++) {
+    x += dx;
+    y += dy;
 
-        if (
-            x < 0 || x >= SIZE ||
-            y < 0 || y >= SIZE
-        ) {
-            break;
-        }
+    if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) break;
 
-        path.push({ x, y });
+    const key = positionKey(x,y);
 
-        // Check whether the beam reached the diya.
-        if (x === target.x && y === target.y) {
-            lit = true;
-            break;
-        }
+    if (visited.has(`${key},${dx},${dy}`)) break;
+    visited.add(`${key},${dx},${dy}`);
 
-        // Reflect the light at the mirror.
-        if (x === mirror.x && y === mirror.y) {
+    path.push({x,y});
 
-            if (mirrorDirection === "/") {
-                const oldDx = dx;
-                dx = -dy;
-                dy = -oldDx;
-            } else {
-                const oldDx = dx;
-                dx = dy;
-                dy = oldDx;
-            }
-        }
+    if (x === level.target.x && y === level.target.y) {
+      success = true;
+      break;
     }
 
-    return { path, lit };
+    if (level.walls.some(w => w.x === x && w.y === y)) {
+      blocked = true;
+      break;
+    }
+
+    const mirror = getMirror(x,y);
+
+    if (mirror) {
+      const oldDx = dx;
+
+      if (mirror.dir === "/") {
+        dx = -dy;
+        dy = -oldDx;
+      } else {
+        dx = dy;
+        dy = oldDx;
+      }
+    }
+  }
+
+  return {path,success,blocked};
 }
 
-function renderGame() {
+function rotateMirror(index) {
+  if (completed) return;
 
-    board.innerHTML = "";
+  mirrors[index].dir =
+    mirrors[index].dir === "/" ? "\\" : "/";
 
-    const result = traceLight();
+  moves++;
+  render();
+}
 
-    const beamCells = new Set(
-        result.path.map(p => `${p.x},${p.y}`)
-    );
+function render() {
+  const level = levels[currentLevel];
+  const result = traceLight();
 
-    for (let y = 0; y < SIZE; y++) {
+  rayPath = result.path;
+  lit = result.success;
 
-        for (let x = 0; x < SIZE; x++) {
+  const beamOrder = new Map(
+  rayPath.map((p, index) => [
+    positionKey(p.x,p.y),
+    index
+  ])
+);
 
-            const cell = document.createElement("div");
-            cell.className = "cell";
+  board.innerHTML = "";
 
-            const key = `${x},${y}`;
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      const cell = document.createElement("div");
+      const key = positionKey(x,y);
 
-            if (beamCells.has(key)) {
-                cell.classList.add("beam");
+      cell.className = "cell";
+
+     const beamIndex = beamOrder.get(key);
+
+if (beamIndex !== undefined) {
+  cell.classList.add("beam");
+
+  cell.style.setProperty(
+    "--beam-delay",
+    `${beamIndex * -0.12}s`
+  );
+}
+
+      if (x === level.source.x && y === level.source.y) {
+        cell.classList.add("source");
+        cell.textContent = "🔥";
+        cell.setAttribute("aria-label","Flame source");
+      }
+      else if (x === level.target.x && y === level.target.y) {
+        cell.classList.add("target");
+        cell.classList.toggle("lit",result.success);
+        cell.textContent = result.success ? "🪔" : "🏮";
+        cell.setAttribute("aria-label","Festival diya");
+      }
+      else {
+        const mirrorIndex = mirrors.findIndex(
+          m => m.x === x && m.y === y
+        );
+
+        if (mirrorIndex !== -1) {
+          const mirror = mirrors[mirrorIndex];
+
+          cell.classList.add("mirror");
+          cell.textContent = mirror.dir;
+          cell.setAttribute("role","button");
+          cell.setAttribute("tabindex","0");
+          cell.setAttribute("aria-label",
+            `Mirror ${mirrorIndex + 1}, orientation ${mirror.dir}. Rotate it`
+          );
+
+          const hint = document.createElement("small");
+          hint.textContent = "ROTATE";
+          cell.appendChild(hint);
+
+          cell.addEventListener("click", () =>
+            rotateMirror(mirrorIndex)
+          );
+
+          cell.addEventListener("keydown",event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              rotateMirror(mirrorIndex);
             }
-
-            // Flame emitter
-            if (x === source.x && y === source.y) {
-                cell.classList.add("source");
-                cell.textContent = "🔥";
-            }
-
-            // Diya destination
-            else if (x === target.x && y === target.y) {
-
-                cell.classList.add("target");
-
-                if (result.lit) {
-                    cell.classList.add("lit");
-                    cell.textContent = "🪔";
-                } else {
-                    cell.textContent = "🏮";
-                }
-            }
-
-            // Rotatable mirror
-            else if (x === mirror.x && y === mirror.y) {
-
-                cell.classList.add("mirror");
-                cell.setAttribute("role", "button");
-                cell.setAttribute("tabindex", "0");
-                cell.setAttribute("aria-label", "Rotate mirror");
-                cell.textContent = mirrorDirection;
-
-                cell.addEventListener("click", rotateMirror);
-
-                cell.addEventListener("keydown", event => {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        rotateMirror();
-                    }
-                });
-
-                const hint = document.createElement("small");
-                hint.textContent = "ROTATE";
-                cell.appendChild(hint);
-            }
-
-            board.appendChild(cell);
+          });
         }
+        else if (level.walls.some(w => w.x === x && w.y === y)) {
+          cell.classList.add("wall");
+          cell.textContent = "🧱";
+        }
+      }
+
+      board.appendChild(cell);
     }
+  }
 
-    movesDisplay.textContent = moves;
-    lightsDisplay.textContent = result.lit ? "1 / 1" : "0 / 1";
+  document.getElementById("movesStat").textContent = moves;
+  document.getElementById("lightsStat").textContent =
+    result.success ? "1 / 1" : "0 / 1";
 
-    if (result.lit) {
-        completed = true;
-        statusDisplay.textContent =
-            "✨ Beautiful! You restored the first light of Diwali!";
-    } else {
-        statusDisplay.textContent =
-            "The light is still lost. Rotate the mirror and try again!";
-    }
+  if (result.success && !completed) {
+    completeLevel();
+  } else if (!completed) {
+    statusBox.textContent = result.blocked
+      ? "The path is blocked! Find another route."
+      : "Guide the magical flame to the diya. Keep experimenting!";
+  }
 }
 
-function rotateMirror() {
+function completeLevel() {
+  completed = true;
 
-    if (completed) return;
+  const stars = moves <= mirrors.length
+    ? 3
+    : moves <= mirrors.length * 2
+      ? 2 : 1;
 
-    mirrorDirection =
-        mirrorDirection === "/" ? "\\" : "/";
+  const starText = "⭐".repeat(stars) + "☆".repeat(3-stars);
 
-    moves++;
+  statusBox.textContent =
+    "✨ Wonderful! You restored the light of this village!";
 
-    renderGame();
+  document.getElementById("starDisplay").textContent = starText;
+  document.getElementById("winTitle").textContent =
+    currentLevel === levels.length - 1
+      ? "Festival Restored!"
+      : "Light Restored!";
+
+  document.getElementById("winMessage").textContent =
+    `You completed ${levels[currentLevel].name} in ${moves} moves.`;
+
+  document.getElementById("starMessage").textContent =
+    stars === 3 ? "Perfect mirror work!"
+      : stars === 2 ? "Great job! Try fewer moves for three stars."
+      : "Level complete! Can you find a shorter solution?";
+
+  const isLast = currentLevel === levels.length - 1;
+
+  document.getElementById("dialogNextBtn").textContent =
+    isLast ? "Play Again ↻" : "Next Level →";
+
+  document.getElementById("nextBtn").hidden = isLast;
+
+  if (currentLevel + 2 > unlocked) {
+    unlocked = Math.min(levels.length,currentLevel + 2);
+    try {
+      localStorage.setItem("diyaQuestUnlocked",String(unlocked));
+    } catch (e) {}
+  }
+
+  setTimeout(() => overlay.classList.add("show"),250);
 }
 
-function resetGame() {
+function nextLevel() {
+  if (!completed) return;
 
-    mirrorDirection = "\\";
-    moves = 0;
-    completed = false;
-
-    statusDisplay.textContent =
-        "The village is waiting for its first light...";
-
-    renderGame();
+  if (currentLevel < levels.length - 1) {
+    loadLevel(currentLevel + 1);
+  } else {
+    unlocked = 1;
+    try {
+      localStorage.setItem("diyaQuestUnlocked","1");
+    } catch (e) {}
+    loadLevel(0);
+  }
 }
 
-document.getElementById("resetBtn")
-    .addEventListener("click", resetGame);
+document.getElementById("resetBtn").addEventListener("click",() => {
+  loadLevel(currentLevel);
+});
 
-renderGame();
+document.getElementById("nextBtn").addEventListener("click",nextLevel);
+document.getElementById("dialogNextBtn").addEventListener("click",nextLevel);
+
+document.getElementById("closeBtn").addEventListener("click",() => {
+  overlay.classList.remove("show");
+});
+
+loadLevel(0);
 </script>
-
 </body>
 </html>
