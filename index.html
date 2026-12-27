@@ -622,6 +622,246 @@ body {
   }
 }
 
+/* ===== DIWALI VILLAGE EXPLORATION WORLD ===== */
+.village-map {
+  display: none;
+  width: min(100%, 1120px);
+  margin: auto;
+  padding: 18px 8px 28px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+body.village-mode .main-menu { display: none; }
+body.village-mode .village-map { display: block; }
+body.village-mode .game { display: none; }
+body.village-mode.puzzle-open .game {
+  display: block;
+  position: absolute;
+  z-index: 6;
+  top: 3%;
+  right: 2%;
+  width: min(47%, 510px);
+  max-width: none;
+  max-height: 94%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #f4c879;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #21182cf2, #321d35f5);
+  box-shadow: 0 12px 42px #090611dd, 0 0 28px #ffca6840;
+  text-align: center;
+}
+body.village-mode.puzzle-open .game > .tag,
+body.village-mode.puzzle-open .game > h1,
+body.village-mode.puzzle-open .game > .subtitle,
+body.village-mode.puzzle-open .game > .footer { display: none; }
+body.village-mode.puzzle-open .game .panel { padding: 10px; margin: 0; }
+body.village-mode.puzzle-open .game .board {
+  width: min(100%, 350px);
+  gap: 3px;
+  margin: 10px auto;
+}
+body.village-mode.puzzle-open .game .cell { min-width: 0; }
+body.village-mode.puzzle-open .game .instruction { margin: 7px 0; font-size: 12px; }
+body.village-mode.puzzle-open .game .level-heading { margin-bottom: 5px; }
+body.village-mode.puzzle-open .game .status { margin: 8px 0; font-size: 12px; }
+body.village-mode.puzzle-open .game .controls { gap: 7px; }
+body.village-mode.puzzle-open .game .btn { padding: 9px 12px; font-size: 12px; }
+body.village-mode.puzzle-open .game .legend { gap: 8px; font-size: 10px; }
+body.village-mode.puzzle-open .village-location { opacity: .55; }
+body.village-mode.puzzle-open .village-location:disabled { pointer-events: none; }
+@media(max-width:700px) {
+  body.village-mode.puzzle-open .game {
+    top: auto;
+    right: 2%;
+    bottom: 2%;
+    width: 96%;
+    max-height: 76%;
+    padding: 7px;
+  }
+  body.village-mode.puzzle-open .game .board { width: min(100%, 290px); }
+  body.village-mode.puzzle-open .game .cell { font-size: clamp(15px, 4vw, 23px); }
+}
+
+.village-heading {
+  color: var(--gold);
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 5px 0 8px;
+  text-shadow: 0 0 22px #ffb84d88;
+}
+.village-description {
+  max-width: 700px;
+  margin: 0 auto 15px;
+  color: #f2d9c0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.village-progress {
+  width: min(100%, 420px);
+  margin: 0 auto 16px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: #1b1425dc;
+  border: 1px solid #e9ad6570;
+  box-shadow: 0 8px 24px #0004;
+  font: 12px Arial, sans-serif;
+  color: #fff0d4;
+}
+.village-progress-track {
+  height: 8px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff25;
+}
+.village-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#e88a3c,#ffe39b);
+  transition: width .5s ease;
+}
+
+/* The illustrated village is one continuous game world. */
+.village-world {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 610;
+  min-height: 390px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid #d39b60;
+  border-radius: 24px;
+  background: #263d3b;
+  box-shadow: 0 18px 55px #0009, inset 0 0 45px #120d1d88;
+}
+.village-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.village-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 70px #120d1d99;
+  z-index: 1;
+}
+.village-world .world-label {
+  position: absolute;
+  z-index: 2;
+  color: #ffe5b0;
+  font: bold clamp(8px, 1.1vw, 12px) Arial, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 5px #160d18;
+  pointer-events: none;
+}
+.world-label.north { top: 4%; left: 50%; transform: translateX(-50%); }
+.world-label.south { bottom: 3%; left: 50%; transform: translateX(-50%); }
+
+/* Clickable places sit on top of the illustrated village. */
+.village-location {
+  position: absolute;
+  z-index: 3;
+  width: clamp(82px, 12.5%, 132px);
+  min-height: 88px;
+  padding: 8px 5px;
+  transform: translate(-50%,-50%);
+  border: 1px solid #ffd78d;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#49304af2,#21152fee);
+  color: var(--cream);
+  cursor: pointer;
+  font-family: Georgia, serif;
+  box-shadow: 0 5px 18px #0009, 0 0 13px #ffc66b44;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.village-location:not(:disabled):hover {
+  transform: translate(-50%,-56%) scale(1.07);
+  box-shadow: 0 8px 25px #0009, 0 0 28px #ffd477bb;
+}
+.village-location:focus-visible {
+  outline: 3px solid #fff1bd;
+  outline-offset: 4px;
+}
+.village-location:disabled {
+  opacity: .78;
+  filter: saturate(.55);
+  cursor: not-allowed;
+  box-shadow: 0 4px 13px #0008;
+}
+.village-location .location-icon {
+  display: block;
+  font-size: clamp(23px, 3.2vw, 36px);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.village-location strong {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(9px, 1.2vw, 13px);
+  line-height: 1.2;
+}
+.village-location .location-status {
+  display: block;
+  margin-top: 5px;
+  color: #f8dfbd;
+  font: bold clamp(8px, .95vw, 10px) Arial, sans-serif;
+}
+.village-location:not(:disabled) .location-icon {
+  filter: drop-shadow(0 0 7px #ffd36c);
+}
+.village-location[data-level="0"] { left: 17%; top: 70%; }
+.village-location[data-level="1"] { left: 80%; top: 70%; }
+.village-location[data-level="2"] { left: 50%; top: 48%; }
+.village-location[data-level="3"] { left: 18%; top: 23%; }
+.village-location[data-level="4"] { left: 82%; top: 23%; }
+
+.village-back { margin-top: 17px; }
+.village-note {
+  margin-top: 13px;
+  color: #e5c6d4;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+@media(max-width:600px) {
+  .village-map { padding-left: 0; padding-right: 0; }
+  .village-world { min-height: 0; border-radius: 17px; }
+  .village-location {
+    width: 18%;
+    min-height: 0;
+    padding: 6px 2px;
+    border-radius: 11px;
+  }
+  .village-location .location-icon { font-size: clamp(18px, 5vw, 27px); }
+  .village-location strong { font-size: clamp(7px, 1.7vw, 10px); }
+  .village-location .location-status { font-size: clamp(6px, 1.35vw, 8px); margin-top: 3px; }
+  .village-description { font-size: 12px; }
+}
+@media (max-width: 900px) {
+  body.village-mode.puzzle-open .game {
+    position: fixed;
+    inset: 8px;
+    width: auto;
+    max-height: none;
+  }
+}
+.cell, .cell.beam, .cell.target.lit { animation: none !important; }
+.cell.beam::after, .cell.mirror small { display: none; }
+.cell.beam { background: #c9822f; }
+.cell.mirror { font-size: 0 !important; }
+.cell.mirror::before {
+  content: ""; width: 90%; height: 5px; border-radius: 3px;
+  background: #a5edff; transform: rotate(45deg);
+}
+.cell.mirror[aria-label*="orientation /"]::before { transform: rotate(-45deg); }
 </style>
 </head>
 
@@ -692,6 +932,7 @@ body {
       <p>🪞 Mirrors: Click a mirror to rotate it.</p>
 
       <p>🧱 Walls: Light cannot pass through walls.</p>
+      <p>🎭 Traps: Some mirrors are not needed. Find the right path.</p>
 
       <p>🪔 Goal: Guide the light to the diya.</p>
 
@@ -708,7 +949,139 @@ body {
 
 </section>
 
-<main class="game">
+<!-- ===== INTERACTIVE DIWALI VILLAGE MAP ===== -->
+
+<section class="village-map" id="villageMap">
+  <div class="tag">THE LOST LIGHT · EXPLORE THE VILLAGE</div>
+  <h2 class="village-heading">🪔 Diwali Village</h2>
+  <p class="village-description">
+    Travel along the village road. Each landmark holds a mirror challenge—solve it right here in the village to light up the streets and bring Diwali back.
+  </p>
+
+  <div class="village-progress">
+    <div id="villageProgressText">0 of 5 locations restored</div>
+    <div class="village-progress-track">
+      <div class="village-progress-fill" id="villageProgressFill"></div>
+    </div>
+  </div>
+
+  <div class="village-world" aria-label="Illustrated Diwali village map with five puzzle locations">
+    <svg class="village-art" viewBox="0 0 1000 610" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#251a3d"/><stop offset=".55" stop-color="#74405b"/><stop offset="1" stop-color="#d18455"/>
+        </linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#506044"/><stop offset="1" stop-color="#263b35"/>
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d5a16e"/><stop offset="1" stop-color="#936447"/>
+        </linearGradient>
+        <radialGradient id="lampGlow"><stop stop-color="#fff4a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffad36" stop-opacity="0"/></radialGradient>
+        <g id="house">
+          <rect x="-48" y="-2" width="96" height="65" rx="5" fill="#bd7651" stroke="#f0bd7c" stroke-width="3"/>
+          <path d="M-58 2 L0 -43 L58 2 Z" fill="#633b49" stroke="#e9ad70" stroke-width="4"/>
+          <rect x="-12" y="25" width="24" height="38" rx="10" fill="#422b38"/>
+          <rect x="-38" y="15" width="18" height="19" rx="3" fill="#ffcf79" stroke="#70414a" stroke-width="3"/>
+          <rect x="20" y="15" width="18" height="19" rx="3" fill="#ffcf79" stroke="#70414a" stroke-width="3"/>
+          <path d="M-48 6 H48" stroke="#ffd18a" stroke-width="4"/>
+        </g>
+        <g id="tree">
+          <rect x="-5" y="18" width="10" height="42" fill="#684735"/>
+          <circle cy="0" r="27" fill="#294b3d" stroke="#66814f" stroke-width="3"/>
+          <circle cx="-17" cy="12" r="16" fill="#355b42"/><circle cx="17" cy="12" r="16" fill="#355b42"/>
+        </g>
+        <g id="diya">
+          <ellipse cx="0" cy="7" rx="17" ry="7" fill="#e58a39" stroke="#ffd17b" stroke-width="2"/>
+          <path d="M0 2 C-8 -8 8 -8 0 -22 C15 -10 8 -1 0 2" fill="#ffdb70"/>
+          <circle cx="0" cy="-7" r="15" fill="url(#lampGlow)"/>
+        </g>
+      </defs>
+      <rect width="1000" height="610" fill="url(#sky)"/>
+      <circle cx="790" cy="85" r="39" fill="#ffe8b5" opacity=".92"/>
+      <circle cx="805" cy="72" r="39" fill="#392744"/>
+      <g fill="#ffe7b0" opacity=".9">
+        <circle cx="105" cy="75" r="3"/><circle cx="220" cy="48" r="2"/><circle cx="380" cy="88" r="3"/><circle cx="590" cy="55" r="2"/><circle cx="925" cy="145" r="3"/><circle cx="500" cy="35" r="2"/><circle cx="65" cy="180" r="2"/>
+      </g>
+      <path d="M0 245 Q150 160 300 235 T620 220 T1000 205 V610 H0Z" fill="#405447"/>
+      <path d="M0 315 Q180 245 350 300 T700 280 T1000 300 V610 H0Z" fill="url(#ground)"/>
+      <path d="M-30 520 C170 470 185 370 340 390 S560 500 620 390 S800 290 1040 350" fill="none" stroke="#47352f" stroke-width="116" stroke-linecap="round"/>
+      <path d="M-30 520 C170 470 185 370 340 390 S560 500 620 390 S800 290 1040 350" fill="none" stroke="url(#road)" stroke-width="100" stroke-linecap="round"/>
+      <path d="M-30 520 C170 470 185 370 340 390 S560 500 620 390 S800 290 1040 350" fill="none" stroke="#f2c48b" stroke-width="3" stroke-dasharray="13 17" opacity=".55"/>
+      <!-- Houses and village landmarks -->
+      <use href="#house" transform="translate(155 300) scale(1.05)"/>
+      <use href="#house" transform="translate(845 300) scale(1.05)"/>
+      <use href="#house" transform="translate(145 485) scale(.8)"/>
+      <use href="#house" transform="translate(850 485) scale(.8)"/>
+      <!-- Temple -->
+      <g transform="translate(500 225)">
+        <rect x="-65" y="-5" width="130" height="105" rx="5" fill="#d79a62" stroke="#ffe0a0" stroke-width="4"/>
+        <path d="M-78 -5 L0 -85 L78 -5Z" fill="#8b4d4b" stroke="#ffd28a" stroke-width="4"/>
+        <path d="M-42 -48 L0 -115 L42 -48Z" fill="#bd7652" stroke="#ffd28a" stroke-width="4"/>
+        <path d="M-12 -112 L0 -139 L12 -112Z" fill="#f4c578"/>
+        <rect x="-17" y="40" width="34" height="60" rx="16" fill="#50313b"/>
+        <path d="M-55 12 H55" stroke="#ffe2a2" stroke-width="5"/>
+      </g>
+      <!-- Rangoli -->
+      <g transform="translate(500 475)" opacity=".95">
+        <circle r="48" fill="#47304c" stroke="#f4bd75" stroke-width="3"/>
+        <circle r="34" fill="none" stroke="#f9e4b3" stroke-width="3" stroke-dasharray="4 5"/>
+        <g fill="#e98d85" stroke="#ffe0a1" stroke-width="2">
+          <ellipse cy="-20" rx="10" ry="19"/><ellipse cy="20" rx="10" ry="19"/><ellipse cx="-20" rx="19" ry="10"/><ellipse cx="20" rx="19" ry="10"/>
+        </g>
+        <circle r="9" fill="#ffd36e"/>
+      </g>
+      <!-- Trees -->
+      <use href="#tree" transform="translate(45 365) scale(1.15)"/><use href="#tree" transform="translate(955 390) scale(1.2)"/>
+      <use href="#tree" transform="translate(310 245) scale(.75)"/><use href="#tree" transform="translate(700 250) scale(.8)"/>
+      <!-- Lantern strings -->
+      <path d="M0 135 Q250 195 500 125 T1000 130" fill="none" stroke="#d6a66c" stroke-width="3"/>
+      <g>
+        <g transform="translate(80 153)"><path d="M0 -20 V-7" stroke="#f7d69b" stroke-width="3"/><rect x="-12" y="-7" width="24" height="37" rx="9" fill="#d95758" stroke="#ffd68b" stroke-width="2"/><path d="M-10 5 H10 M-10 16 H10" stroke="#ffdc94" stroke-width="3"/></g>
+        <g transform="translate(350 160)"><path d="M0 -20 V-7" stroke="#f7d69b" stroke-width="3"/><rect x="-12" y="-7" width="24" height="37" rx="9" fill="#e59a45" stroke="#ffd68b" stroke-width="2"/><path d="M-10 5 H10 M-10 16 H10" stroke="#ffdc94" stroke-width="3"/></g>
+        <g transform="translate(650 155)"><path d="M0 -20 V-7" stroke="#f7d69b" stroke-width="3"/><rect x="-12" y="-7" width="24" height="37" rx="9" fill="#d95758" stroke="#ffd68b" stroke-width="2"/><path d="M-10 5 H10 M-10 16 H10" stroke="#ffdc94" stroke-width="3"/></g>
+        <g transform="translate(920 155)"><path d="M0 -20 V-7" stroke="#f7d69b" stroke-width="3"/><rect x="-12" y="-7" width="24" height="37" rx="9" fill="#e59a45" stroke="#ffd68b" stroke-width="2"/><path d="M-10 5 H10 M-10 16 H10" stroke="#ffdc94" stroke-width="3"/></g>
+      </g>
+      <!-- Warm lamps along the path -->
+      <use href="#diya" transform="translate(75 550) scale(.8)"/><use href="#diya" transform="translate(245 440) scale(.7)"/><use href="#diya" transform="translate(390 420) scale(.7)"/><use href="#diya" transform="translate(610 420) scale(.7)"/><use href="#diya" transform="translate(760 340) scale(.7)"/><use href="#diya" transform="translate(925 400) scale(.8)"/>
+    </svg>
+
+    <span class="world-label north">THE FESTIVAL VILLAGE</span>
+    <span class="world-label south">FOLLOW THE LIGHT · RESTORE THE CELEBRATION</span>
+
+    <button class="village-location" data-level="0" aria-label="Enter Village Gate">
+      <span class="location-icon">🪔</span>
+      <strong>Village Gate</strong>
+      <span class="location-status">AVAILABLE</span>
+    </button>
+    <button class="village-location" data-level="1" aria-label="Enter Lantern Bazaar">
+      <span class="location-icon">🏮</span>
+      <strong>Lantern Bazaar</strong>
+      <span class="location-status">LOCKED 🔒</span>
+    </button>
+    <button class="village-location" data-level="2" aria-label="Enter Rangoli Courtyard">
+      <span class="location-icon">🌸</span>
+      <strong>Rangoli Courtyard</strong>
+      <span class="location-status">LOCKED 🔒</span>
+    </button>
+    <button class="village-location" data-level="3" aria-label="Enter Temple Steps">
+      <span class="location-icon">🛕</span>
+      <strong>Temple Steps</strong>
+      <span class="location-status">LOCKED 🔒</span>
+    </button>
+    <button class="village-location" data-level="4" aria-label="Enter Festival Square">
+      <span class="location-icon">🎆</span>
+      <strong>Festival Square</strong>
+      <span class="location-status">LOCKED 🔒</span>
+    </button>
+    <div id="puzzlePanelMount"></div>
+  </div>
+
+  <button class="btn secondary village-back" id="backToMenuBtn">← Back to Main Menu</button>
+  <p class="village-note">FIVE LOCATIONS · FIVE CHALLENGES · ONE FESTIVAL</p>
+</section>
+
+<main class="game" id="puzzlePanel">
   <div class="tag">A FESTIVAL PUZZLE ADVENTURE</div>
   <h1>Diya Quest</h1>
   <p class="subtitle">🪔 The Lost Light ✨</p>
@@ -742,12 +1115,13 @@ body {
 
     <div class="controls">
       <button class="btn secondary" id="resetBtn">↻ Retry Level</button>
-      <button class="btn" id="nextBtn" hidden>Next Level →</button>
+      <button class="btn secondary" id="mapBtn">← Village</button>
+      <button class="btn" id="nextBtn" hidden>Back to Village</button>
     </div>
 
     <div class="legend">
       <span>🔥 Flame source</span>
-      <span>◢ Mirror</span>
+      <span>╱ ╲ Mirror</span>
       <span>🪔 Diya</span>
       <span>🧱 Wall</span>
     </div>
@@ -763,13 +1137,17 @@ body {
     <p id="winMessage">You brought light back to the village.</p>
     <div class="big-stars" id="starDisplay">⭐⭐⭐</div>
     <p id="starMessage">Excellent work!</p>
-    <button class="btn" id="dialogNextBtn">Next Level →</button>
+    <button class="btn" id="dialogNextBtn">Back to Village</button>
     <button class="btn secondary" id="closeBtn">Continue exploring</button>
   </div>
 </div>
 
 <script>
 const SIZE = 7;
+
+// The puzzle board lives inside the village scene, rather than replacing it.
+const puzzlePanel = document.getElementById("puzzlePanel");
+document.getElementById("puzzlePanelMount").replaceWith(puzzlePanel);
 
 const levels = [
   {
@@ -847,21 +1225,91 @@ const levels = [
     ]
   }
 ];
+[
+  ["Village Gate", "Turn the mirror and light the first diya."],
+  ["Lantern Bazaar", "Guide the flame through the lantern street."],
+  ["Rangoli Courtyard", "Find the right path across the courtyard."],
+  ["Temple Steps", "Plan each turn to reach the temple diya."],
+  ["Festival Square", "Solve the longest path and restore the festival!"]
+].forEach(([name, story], i) => Object.assign(levels[i], { name, story }));
+function mirrorForTurn(dx, dy, ndx, ndy) {
+  const slash = { dx: -dy, dy: -dx };
+  const backslash = { dx: dy, dy: dx };
+  if (slash.dx === ndx && slash.dy === ndy) return "/";
+  if (backslash.dx === ndx && backslash.dy === ndy) return "\\";
+  return null;
+}
+
+// Makes a new random puzzle each time
+function generatePuzzle(levelIndex) {
+  const turns = levelIndex + 3;   // 3 to 7 mirrors on the correct path
+  const random = n => Math.floor(Math.random() * n);
+  const flip = d => (d === "/" ? "\\" : "/");
+
+  while (true) {
+    const source = { x: 0, y: random(SIZE) };
+    let x = 0, y = source.y, dx = 1, dy = 0, ok = true;
+    const used = new Set([positionKey(x, y)]);
+    const route = [];
+
+    // Move forward; fail if the path leaves the board or crosses itself
+    const walk = length => {
+      for (let i = 0; i < length; i++) {
+        x += dx; y += dy;
+        if (x < 0 || x >= SIZE || y < 0 || y >= SIZE || used.has(positionKey(x, y))) return false;
+        used.add(positionKey(x, y));
+      }
+      return true;
+    };
+
+    for (let i = 0; i < turns && ok; i++) {
+      ok = walk(1 + random(3));
+      const side = random(2) ? 1 : -1;
+      const next = dx ? [0, side] : [side, 0];
+      route.push({ x, y, dir: next[0] === -dy && next[1] === -dx ? "/" : "\\" });
+      [dx, dy] = next;
+    }
+    if (!ok || !walk(1 + random(3))) continue;
+    const target = { x, y };
+
+    // Empty cells are used for trap mirrors and walls
+    const free = [];
+    for (let cy = 0; cy < SIZE; cy++)
+      for (let cx = 0; cx < SIZE; cx++)
+        if (!used.has(positionKey(cx, cy))) free.push({ x: cx, y: cy });
+    free.sort(() => Math.random() - 0.5);
+
+    const correct = random(turns);   // only one mirror starts correct
+    const mirrors = route.map((m, i) => ({ ...m, dir: i === correct ? m.dir : flip(m.dir) }));
+    free.splice(0, levelIndex + 1).forEach(cell =>
+      mirrors.push({ ...cell, dir: random(2) ? "/" : "\\" }));
+    const walls = free.slice(0, 3 + levelIndex);
+
+    // Skip the puzzle if it is already solved at the start
+    let bx = 0, by = source.y, bdx = 1, bdy = 0, solved = false;
+    for (let i = 0; i < 80; i++) {
+      bx += bdx; by += bdy;
+      if (bx === target.x && by === target.y) { solved = true; break; }
+      if (walls.some(w => w.x === bx && w.y === by)) break;
+      const m = mirrors.find(c => c.x === bx && c.y === by);
+      if (m) [bdx, bdy] = m.dir === "/" ? [-bdy, -bdx] : [bdy, bdx];
+    }
+    if (!solved) return { source, target, mirrors, walls, optimalMoves: turns - 1 };
+  }
+}
+
+let currentPuzzle = null;
 
 let currentLevel = 0;
 let moves = 0;
 let completed = false;
 let mirrors = [];
 let unlocked = 1;
+let allLevelsCompleted = false;
 let rayPath = [];
 let lit = false;
 
-try {
-  unlocked = Math.max(1, Math.min(
-    levels.length,
-    Number(localStorage.getItem("diyaQuestUnlocked")) || 1
-  ));
-} catch (e) {}
+
 
 const board = document.getElementById("board");
 const statusBox = document.getElementById("status");
@@ -871,11 +1319,19 @@ function positionKey(x,y) {
   return `${x},${y}`;
 }
 
-function loadLevel(index) {
+function loadLevel(index, regenerate = true) {
+  document.body.classList.add("village-mode", "puzzle-open");
+  document.body.classList.add("playing");
+
+  const previousLevel = currentLevel;
+  const levelChanged = previousLevel !== index;
   currentLevel = index;
   const level = levels[index];
 
-  mirrors = level.mirrors.map(m => ({...m}));
+  if (regenerate || !currentPuzzle || levelChanged) {
+    currentPuzzle = generatePuzzle(index);
+  }
+  mirrors = currentPuzzle.mirrors.map(m => ({...m}));
   moves = 0;
   completed = false;
   overlay.classList.remove("show");
@@ -904,7 +1360,7 @@ function getMirror(x,y) {
 }
 
 function traceLight() {
-  const level = levels[currentLevel];
+  const level = currentPuzzle;
 
   let x = level.source.x;
   let y = level.source.y;
@@ -969,7 +1425,7 @@ function rotateMirror(index) {
 }
 
 function render() {
-  const level = levels[currentLevel];
+  const level = currentPuzzle;
   const result = traceLight();
 
   rayPath = result.path;
@@ -1063,16 +1519,17 @@ if (beamIndex !== undefined) {
   } else if (!completed) {
     statusBox.textContent = result.blocked
       ? "The path is blocked! Find another route."
-      : "Guide the magical flame to the diya. Keep experimenting!";
+      : "Rotate the mirrors. Walls block incorrect beam routes!";
   }
 }
-
+const scores = [];
 function completeLevel() {
   completed = true;
 
-  const stars = moves <= mirrors.length
+  const minimumMoves = currentPuzzle.optimalMoves || mirrors.length;
+  const stars = moves <= minimumMoves
     ? 3
-    : moves <= mirrors.length * 2
+    : moves <= minimumMoves + 2
       ? 2 : 1;
 
   const starText = "⭐".repeat(stars) + "☆".repeat(3-stars);
@@ -1086,18 +1543,27 @@ function completeLevel() {
       ? "Festival Restored!"
       : "Light Restored!";
 
-  document.getElementById("winMessage").textContent =
-    `You completed ${levels[currentLevel].name} in ${moves} moves.`;
+ scores[currentLevel] = Math.max(10, (currentLevel + 1) * 100 - (moves - minimumMoves) * 10);
+const total = scores.reduce((sum, s) => sum + (s || 0), 0);
+document.getElementById("winMessage").textContent =
+  `Moves: ${moves}. Level score: ${scores[currentLevel]}. Total score: ${total}.`;
 
   document.getElementById("starMessage").textContent =
     stars === 3 ? "Perfect mirror work!"
-      : stars === 2 ? "Great job! Try fewer moves for three stars."
-      : "Level complete! Can you find a shorter solution?";
+      : stars === 2 ? `Great job! The best solution needs ${minimumMoves} moves.`
+      : `Level complete! Try to solve it in ${minimumMoves} moves for three stars.`;
 
   const isLast = currentLevel === levels.length - 1;
+  if (isLast) {
+  allLevelsCompleted = true;
 
-  document.getElementById("dialogNextBtn").textContent =
-    isLast ? "Play Again ↻" : "Next Level →";
+  try {
+    localStorage.setItem("diyaQuestAllCompleted", "1");
+  } catch (e) {}
+}
+
+ document.getElementById("dialogNextBtn").textContent =
+  "Return to Village";
 
   document.getElementById("nextBtn").hidden = isLast;
 
@@ -1108,62 +1574,344 @@ function completeLevel() {
     } catch (e) {}
   }
 
-  setTimeout(() => overlay.classList.add("show"),250);
+  setTimeout(() => {
+  if (completed && document.body.classList.contains("puzzle-open")) {
+    overlay.classList.add("show");
+  }
+}, 1500);
 }
 
 
 
+
+
+function showVillageMap() {
+
+  document.body.classList.remove("playing", "puzzle-open");
+  document.body.classList.add("village-mode");
+
+  overlay.classList.remove("show");
+
+  updateVillageMap();
+}
+
+function updateVillageMap() {
+
+  const locations =
+    document.querySelectorAll(".village-location");
+
+  locations.forEach((location, index) => {
+
+    const isUnlocked = index < unlocked;
+    const isCompleted =
+  index < unlocked - 1 ||
+  (allLevelsCompleted && index === levels.length - 1);
+
+    location.disabled = !isUnlocked;
+
+    const status =
+      location.querySelector(".location-status");
+
+    if (isCompleted) {
+      status.textContent = "⭐ RESTORED";
+    }
+    else if (isUnlocked) {
+      status.textContent = "✨ AVAILABLE";
+    }
+    else {
+      status.textContent = "LOCKED 🔒";
+    }
+
+  });
+const restored = allLevelsCompleted
+  ? levels.length
+  : unlocked - 1;
+  
+
+  document.getElementById("villageProgressText")
+    .textContent =
+      `${restored} of ${levels.length} locations restored`;
+
+  document.getElementById("villageProgressFill")
+    .style.width =
+      `${(restored / levels.length) * 100}%`;
+}
+
+function startVillageLevel(index) {
+
+  if (index >= unlocked) return;
+
+  loadLevel(index);
+}
 
 function nextLevel() {
-  if (!completed) return;
 
-  if (currentLevel < levels.length - 1) {
-    loadLevel(currentLevel + 1);
-  } else {
-    unlocked = 1;
+  showVillageMap();
 
-    try {
-      localStorage.setItem("diyaQuestUnlocked", "1");
-    } catch (e) {}
-
-    loadLevel(0);
-  }
 }
+
 
 
 // MAIN MENU CONTROLS
 
+// ===== MAIN MENU CONTROLS =====
+
 document.getElementById("startGameBtn")
   .addEventListener("click", () => {
-    document.body.classList.add("playing");
-    loadLevel(currentLevel);
+    showVillageMap();
   });
 
 document.getElementById("howToPlayBtn")
   .addEventListener("click", () => {
+
     const instructions =
       document.getElementById("howToPlay");
 
     instructions.classList.toggle("show");
 
     document.getElementById("howToPlayBtn")
-      .textContent = instructions.classList.contains("show")
-        ? "✕ Close Instructions"
-        : "📖 How to Play";
+      .textContent =
+        instructions.classList.contains("show")
+          ? "✕ Close Instructions"
+          : "📖 How to Play";
   });
 
-document.getElementById("resetBtn").addEventListener("click",() => {
-  loadLevel(currentLevel);
+// ===== VILLAGE LOCATION CONTROLS =====
+
+document.querySelectorAll(".village-location")
+  .forEach(location => {
+
+    location.addEventListener("click", () => {
+
+      const index = Number(location.dataset.level);
+
+      startVillageLevel(index);
+
+    });
+
+  });
+
+// ===== NAVIGATION CONTROLS =====
+
+document.getElementById("backToMenuBtn")
+  .addEventListener("click", () => {
+
+    document.body.classList.remove("village-mode");
+    document.body.classList.remove("playing");
+
+  });
+
+document.getElementById("resetBtn")
+  .addEventListener("click", () => {
+    loadLevel(currentLevel, false);
+  });
+
+document.getElementById("nextBtn")
+  .addEventListener("click", nextLevel);
+
+document.getElementById("dialogNextBtn")
+  .addEventListener("click", nextLevel);
+
+document.getElementById("closeBtn")
+  .addEventListener("click", nextLevel);
+
+// Start with the main menu visible.
+// Do not call loadLevel(0) here.
+updateVillageMap();
+document.getElementById("mapBtn").addEventListener("click", showVillageMap);
+
+// Sound: soft wooden tap for a turn, temple-bell notes for a win
+let audio;
+function playNote(freq, delay, length, type) {
+  const start = audio.currentTime + delay;
+  const tone = audio.createOscillator();
+  const volume = audio.createGain();
+  tone.type = type;
+  tone.frequency.value = freq;
+  volume.gain.setValueAtTime(0.15, start);
+  volume.gain.exponentialRampToValueAtTime(0.001, start + length);
+  tone.connect(volume).connect(audio.destination);
+  tone.start(start);
+  tone.stop(start + length);
+}
+board.addEventListener("click", event => {
+  if (!event.target.closest(".mirror")) return;
+  audio = audio || new AudioContext();
+  if (completed) [523, 659, 784, 1047].forEach((f, i) => playNote(f, i * 0.18, 1.2, "sine"));
+  else playNote(180, 0, 0.07, "triangle");
 });
-
-document.getElementById("nextBtn").addEventListener("click",nextLevel);
-document.getElementById("dialogNextBtn").addEventListener("click",nextLevel);
-
-document.getElementById("closeBtn").addEventListener("click",() => {
-  overlay.classList.remove("show");
-});
-
-loadLevel(0);
 </script>
+<style>
+  .village-location { pointer-events: none; }
+  .village-location[data-level] { top: 40%; }
+  .village-location[data-level="0"] { left: 11%; }
+  .village-location[data-level="1"] { left: 30.5%; }
+  .village-location[data-level="2"] { left: 50%; }
+  .village-location[data-level="3"] { left: 69.5%; }
+  .village-location[data-level="4"] { left: 89%; }
+  .village-location.selected { opacity: 1; border: 4px solid #fff; box-shadow: 0 0 30px #ffd477; }
+  #walker { position: absolute; top: 62%; z-index: 4; transform: translateX(-50%); transition: left .7s; font-size: 30px; line-height: 1; pointer-events: none; }
+  #walker small { display: block; font: bold 10px Arial; background: #fff0d4; color: #351b2a; border-radius: 8px; padding: 3px 6px; white-space: nowrap; }
+  .walk-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #finale { position: fixed; inset: 0; z-index: 20; background: #0b0618; display: flex; align-items: center; justify-content: center; text-align: center; }
+  #finale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #finale .dialog { position: relative; }
+</style>
+<script>
+const places = [...document.querySelectorAll(".village-location")];
+const placeX = [11, 30.5, 50, 69.5, 89];   // left to right, in story order
+const world = document.querySelector(".village-world");
+const art = document.querySelector(".village-art");
+let selected = 0;
+
+// Numbers on places, the character, and the buttons
+places.forEach((place, i) => {
+  place.tabIndex = -1;
+  const name = place.querySelector("strong");
+  name.textContent = `${i + 1}. ${name.textContent}`;
+});
+world.insertAdjacentHTML("beforeend", `<div id="walker">🚶<small>You are here</small></div>`);
+world.insertAdjacentHTML("afterend",
+  `<div class="walk-controls">
+     <button class="btn secondary" id="prevBtn">◀ Previous</button>
+     <button class="btn" id="enterBtn">Play</button>
+     <button class="btn secondary" id="nextPlaceBtn">Next ▶</button>
+   </div>`);
+const prevBtn = document.getElementById("prevBtn");
+const enterBtn = document.getElementById("enterBtn");
+const nextPlaceBtn = document.getElementById("nextPlaceBtn");
+
+// A light for each solved place
+art.insertAdjacentHTML("beforeend", placeX.map(p =>
+  `<g class="place-light"><circle cx="${p * 10}" cy="245" r="95" fill="url(#lampGlow)" opacity=".8"/>
+   <use href="#diya" x="${p * 10 - 45}" y="330"/><use href="#diya" x="${p * 10 + 45}" y="330"/></g>`
+).join(""));
+
+function showSelected() {
+  document.getElementById("walker").style.left = placeX[selected] + "%";
+  places.forEach((place, i) => place.classList.toggle("selected", i === selected));
+  prevBtn.disabled = selected === 0;
+  nextPlaceBtn.disabled = selected + 1 >= unlocked;   // locked until solved
+  enterBtn.textContent = `Play level ${selected + 1}`;
+}
+function move(step) {
+  const target = selected + step;
+  if (target < 0 || target >= unlocked) return;
+  selected = target;
+  showSelected();
+}
+prevBtn.addEventListener("click", () => move(-1));
+nextPlaceBtn.addEventListener("click", () => move(1));
+enterBtn.addEventListener("click", () => startVillageLevel(selected));
+document.addEventListener("keydown", e => {
+  const onMap = document.body.classList.contains("village-mode") &&
+    !document.body.classList.contains("puzzle-open");
+  if (!onMap) return;
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+});
+
+const originalUpdate = updateVillageMap;
+updateVillageMap = function () {
+  originalUpdate();
+  const restored = allLevelsCompleted ? levels.length : unlocked - 1;
+  art.querySelectorAll(".place-light").forEach((light, i) =>
+    light.style.display = i < restored ? "" : "none");
+  showSelected();
+};
+updateVillageMap();
+
+// Final Diwali celebration
+function showFinale() {
+  overlay.classList.remove("show");
+  const total = scores.reduce((sum, s) => sum + (s || 0), 0);
+  document.body.insertAdjacentHTML("beforeend",
+    `<div id="finale"><canvas></canvas><div class="dialog">
+       <h2>🪔 Happy Diwali! 🪔</h2>
+       <p>You lit up all five places. The village is celebrating again!</p>
+       <p><strong>Total score: ${total}</strong></p>
+       <button class="btn" onclick="location.reload()">Play again</button>
+     </div></div>`);
+  const canvas = document.querySelector("#finale canvas"), ctx = canvas.getContext("2d");
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  let sparks = [], frame = 0;
+  (function fireworks() {
+    if (frame++ % 35 === 0) {
+      const x = Math.random() * canvas.width, y = Math.random() * canvas.height * 0.6;
+      const color = `hsl(${Math.random() * 360} 100% 65%)`;
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4 + 1;
+        sparks.push({ x, y, color, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 70 });
+      }
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sparks = sparks.filter(s => s.life-- > 0);
+    sparks.forEach(s => {
+      s.x += s.vx; s.y += s.vy; s.vy += 0.04;
+      ctx.globalAlpha = s.life / 70;
+      ctx.fillStyle = s.color;
+      ctx.fillRect(s.x, s.y, 3, 3);
+    });
+    requestAnimationFrame(fireworks);
+  })();
+}
+const originalComplete = completeLevel;
+completeLevel = function () {
+  originalComplete();
+  if (currentLevel === levels.length - 1) setTimeout(showFinale, 5000);
+};
+</script>
+<style>
+  .village-location { pointer-events: auto; }
+  .village-location:disabled { pointer-events: none; }
+</style>
+<script>
+// Clicking an open place also moves the character there
+places.forEach((place, i) => place.addEventListener("click", () => {
+  if (i >= unlocked) return;
+  selected = i;
+  showSelected();
+}));
+
+// Load saved progress and scores
+try {
+  const saved = Number(localStorage.getItem("diyaQuestUnlocked")) || 1;
+  unlocked = Math.max(1, Math.min(levels.length, saved));
+  allLevelsCompleted = localStorage.getItem("diyaQuestAllCompleted") === "1";
+  const savedScores = JSON.parse(localStorage.getItem("diyaQuestScores")) || [];
+  savedScores.forEach((score, i) => scores[i] = score);
+} catch (e) {}
+selected = unlocked - 1;
+updateVillageMap();
+
+// Save scores after each win
+const completeAndShow = completeLevel;
+completeLevel = function () {
+  completeAndShow();
+  try { localStorage.setItem("diyaQuestScores", JSON.stringify(scores)); } catch (e) {}
+};
+
+// Start over: clear everything that was saved
+function clearProgress() {
+  try {
+    ["diyaQuestUnlocked", "diyaQuestAllCompleted", "diyaQuestScores"]
+      .forEach(key => localStorage.removeItem(key));
+  } catch (e) {}
+}
+document.getElementById("backToMenuBtn").insertAdjacentHTML("afterend",
+  `<button class="btn secondary village-back" id="startOverBtn">Start over</button>`);
+document.getElementById("startOverBtn").addEventListener("click", () => {
+  clearProgress();
+  location.reload();
+});
+document.addEventListener("click", event => {
+  if (event.target.closest("#finale button")) clearProgress();
+}, true);
+</script>
+<style>
+  /* Hide map buttons while a puzzle is open */
+  body.puzzle-open .walk-controls,
+  body.puzzle-open .village-back { display: none; }
+</style>
 </body>
 </html>
