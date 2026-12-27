@@ -326,10 +326,387 @@ h1 {
   .stat { font-size: 10px; }
   .stat strong { font-size: 18px; }
 }
+
+/* ===== DIWALI MAIN MENU ===== */
+
+.main-menu {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 35px 15px;
+  isolation: isolate;
+}
+
+.menu-decoration {
+  position: absolute;
+  z-index: -1;
+  font-size: 38px;
+  opacity: 0.75;
+  animation: floatFestival 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.menu-decoration.one {
+  top: 12%;
+  left: 9%;
+}
+
+.menu-decoration.two {
+  top: 22%;
+  right: 9%;
+  animation-delay: 1s;
+}
+
+.menu-decoration.three {
+  bottom: 14%;
+  left: 15%;
+  animation-delay: 2s;
+}
+
+.menu-decoration.four {
+  bottom: 18%;
+  right: 13%;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatFestival {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(5deg);
+  }
+}
+
+.menu-eyebrow {
+  color: var(--gold);
+  font: bold 11px Arial;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+.main-menu h1 {
+  font-size: clamp(48px, 10vw, 76px);
+  margin-bottom: 8px;
+}
+
+.menu-subtitle {
+  color: #f5d6a8;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.menu-card {
+  width: min(100%, 430px);
+  padding: 27px 22px;
+  background: linear-gradient(145deg, #49304aee, #25172fee);
+  border: 1px solid #e9b76c88;
+  border-radius: 24px;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.menu-card p {
+  color: #ead7c7;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-actions .btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 14px;
+}
+
+.how-to-play {
+  display: none;
+  text-align: left;
+  margin-top: 20px;
+  padding: 15px;
+  background: #ffffff0c;
+  border-radius: 12px;
+  color: #f5dfc8;
+  font: 13px/1.8 Arial;
+}
+
+.how-to-play.show {
+  display: block;
+}
+
+.menu-footer {
+  color: #c9a9bd;
+  font: 11px Arial;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+body:not(.playing) .game {
+  display: none;
+}
+
+body.playing .main-menu {
+  display: none;
+}
+
+@media(max-width:420px) {
+  .menu-decoration {
+    font-size: 27px;
+  }
+
+  .menu-card {
+    padding: 22px 15px;
+  }
+}
+
+/* ===== DIWALI VILLAGE ATMOSPHERE ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 5%, #713957 0%, transparent 48%),
+    radial-gradient(ellipse at 5% 85%, #4a263d 0%, transparent 38%),
+    radial-gradient(ellipse at 95% 80%, #422447 0%, transparent 38%),
+    linear-gradient(145deg, #160f25, #28152f 55%, #130e20);
+}
+
+/* Keep the game above the decorations */
+.main-menu,
+.game {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background decoration layer */
+.village-atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.village-lamp {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 12px #ffb84d);
+  animation: villageFloat 5s ease-in-out infinite;
+}
+
+.village-lamp.lamp-one {
+  left: 3%;
+  top: 35%;
+}
+
+.village-lamp.lamp-two {
+  right: 4%;
+  top: 55%;
+  animation-delay: 1.5s;
+}
+
+.village-lamp.lamp-three {
+  left: 8%;
+  bottom: 8%;
+  animation-delay: 2.5s;
+}
+
+.village-lamp.lamp-four {
+  right: 8%;
+  bottom: 12%;
+  animation-delay: 1s;
+}
+
+.village-lantern {
+  position: absolute;
+  top: -10px;
+  font-size: 34px;
+  transform-origin: top center;
+  animation: lanternSwing 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px #ffbd56);
+}
+
+.village-lantern.left {
+  left: 17%;
+}
+
+.village-lantern.right {
+  right: 17%;
+  animation-delay: 1.3s;
+}
+
+.village-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffdc8a;
+  box-shadow: 0 0 12px 3px #ffb84d;
+  animation: particleFloat 6s linear infinite;
+}
+
+.village-particle.p1 {
+  left: 25%;
+  top: 75%;
+}
+
+.village-particle.p2 {
+  left: 72%;
+  top: 85%;
+  animation-delay: 2s;
+}
+
+.village-particle.p3 {
+  left: 88%;
+  top: 30%;
+  animation-delay: 3s;
+}
+
+.village-particle.p4 {
+  left: 12%;
+  top: 65%;
+  animation-delay: 1s;
+}
+
+@keyframes villageFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes lanternSwing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+
+@media(max-width:600px) {
+  .village-lamp {
+    font-size: 22px;
+    opacity: 0.4;
+  }
+
+  .village-lantern {
+    font-size: 25px;
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- DIWALI VILLAGE BACKGROUND DECORATIONS -->
+
+<div class="village-atmosphere" aria-hidden="true">
+
+  <span class="village-lamp lamp-one">🪔</span>
+  <span class="village-lamp lamp-two">🪔</span>
+  <span class="village-lamp lamp-three">✨</span>
+  <span class="village-lamp lamp-four">🪔</span>
+
+  <span class="village-lantern left">🏮</span>
+  <span class="village-lantern right">🏮</span>
+
+  <span class="village-particle p1"></span>
+  <span class="village-particle p2"></span>
+  <span class="village-particle p3"></span>
+  <span class="village-particle p4"></span>
+
+</div>
+
+<section class="main-menu" id="mainMenu">
+
+  <span class="menu-decoration one">🪔</span>
+  <span class="menu-decoration two">🏮</span>
+  <span class="menu-decoration three">✨</span>
+  <span class="menu-decoration four">🌸</span>
+
+  <div class="menu-eyebrow">
+    A FESTIVAL PUZZLE ADVENTURE
+  </div>
+
+  <h1>Diya Quest</h1>
+
+  <p class="menu-subtitle">
+    🪔 The Lost Light ✨
+  </p>
+
+  <div class="menu-card">
+
+    <p>
+      A mysterious darkness has fallen over the village.
+      Restore the lost light by solving magical mirror puzzles
+      and bring Diwali celebrations back to life!
+    </p>
+
+    <div class="menu-actions">
+
+      <button class="btn" id="startGameBtn">
+        ✨ Start Adventure
+      </button>
+
+      <button class="btn secondary" id="howToPlayBtn">
+        📖 How to Play
+      </button>
+
+    </div>
+
+    <div class="how-to-play" id="howToPlay">
+
+      <strong>HOW TO PLAY</strong>
+
+      <p>🔥 Start: The flame is your light source.</p>
+
+      <p>🪞 Mirrors: Click a mirror to rotate it.</p>
+
+      <p>🧱 Walls: Light cannot pass through walls.</p>
+
+      <p>🪔 Goal: Guide the light to the diya.</p>
+
+      <p>⭐ Score: Complete levels using fewer moves
+      to earn more stars.</p>
+
+    </div>
+
+  </div>
+
+  <div class="menu-footer">
+    FIVE LEVELS · ONE FESTIVAL · RESTORE THE LIGHT
+  </div>
+
+</section>
 
 <main class="game">
   <div class="tag">A FESTIVAL PUZZLE ADVENTURE</div>
@@ -734,6 +1111,9 @@ function completeLevel() {
   setTimeout(() => overlay.classList.add("show"),250);
 }
 
+
+
+
 function nextLevel() {
   if (!completed) return;
 
@@ -741,12 +1121,36 @@ function nextLevel() {
     loadLevel(currentLevel + 1);
   } else {
     unlocked = 1;
+
     try {
-      localStorage.setItem("diyaQuestUnlocked","1");
+      localStorage.setItem("diyaQuestUnlocked", "1");
     } catch (e) {}
+
     loadLevel(0);
   }
 }
+
+
+// MAIN MENU CONTROLS
+
+document.getElementById("startGameBtn")
+  .addEventListener("click", () => {
+    document.body.classList.add("playing");
+    loadLevel(currentLevel);
+  });
+
+document.getElementById("howToPlayBtn")
+  .addEventListener("click", () => {
+    const instructions =
+      document.getElementById("howToPlay");
+
+    instructions.classList.toggle("show");
+
+    document.getElementById("howToPlayBtn")
+      .textContent = instructions.classList.contains("show")
+        ? "✕ Close Instructions"
+        : "📖 How to Play";
+  });
 
 document.getElementById("resetBtn").addEventListener("click",() => {
   loadLevel(currentLevel);
